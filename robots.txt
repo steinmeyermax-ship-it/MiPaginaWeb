@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://steinmeyermax-ship-it.github.io/MiPaginaWeb/sitemap.xml

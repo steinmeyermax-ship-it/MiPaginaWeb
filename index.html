@@ -304,32 +304,42 @@
       item.hidden = item.dataset.category !== 'clases';
    });
 // Mostrar los programas solo al pulsar sus títulos
+// Controlar la apertura y cierre de los programas PDF
 document.querySelectorAll('.program-links').forEach(function(links) {
-  const card = links.closest('article.card');
-  const title = card ? card.querySelector('h3') : null;
+    const card = links.closest('article.card');
+    if (!card) return;
 
-  if (!title) return;
+    const triggers = card.querySelectorAll('.num, h3');
 
-  links.hidden = true;
-  title.style.cursor = 'pointer';
-  title.setAttribute('role', 'button');
-  title.setAttribute('tabindex', '0');
-  title.setAttribute('aria-expanded', 'false');
+    links.style.display = 'none';
 
-  function toggleLinks() {
-    links.hidden = !links.hidden;
-    title.setAttribute('aria-expanded', String(!links.hidden));
-  }
+    triggers.forEach(function(trigger) {
+        trigger.style.cursor = 'pointer';
+        trigger.setAttribute('role', 'button');
+        trigger.setAttribute('tabindex', '0');
+        trigger.setAttribute('aria-expanded', 'false');
 
-  title.addEventListener('click', toggleLinks);
+        function toggleLinks() {
+            const isHidden = links.style.display === 'none';
+            links.style.display = isHidden ? '' : 'none';
 
-  title.addEventListener('keydown', function(event) {
-    if (event.key === 'Enter' || event.key === ' ') {
-      event.preventDefault();
-      toggleLinks();
-    }
-  });
+            triggers.forEach(function(item) {
+                item.setAttribute('aria-expanded', String(isHidden));
+            });
+        }
+
+        trigger.addEventListener('click', toggleLinks);
+
+        trigger.addEventListener('keydown', function(event) {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                toggleLinks();
+            }
+        });
+    });
 });
+
+ 
  
   })();
 </script>
